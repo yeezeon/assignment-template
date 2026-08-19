@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Phase 2 试排 · P7 / P1 / P10 × A / B</title>
+<style>
+/* ══ 字体（沿用 deck 自托管子集，路径上跳一级）══════════════════ */
+@font-face{font-family:'Inter';font-weight:100 900;font-display:block;src:url('../fonts/Inter-var.woff2') format('woff2');}
+@font-face{font-family:'Noto Sans SC';font-weight:100 900;font-display:block;src:url('../fonts/NotoSansSC-var.woff2') format('woff2');}
+@font-face{font-family:'Paper Mono';font-weight:500;font-display:block;src:url('../fonts/PaperMono-500.woff2') format('woff2');unicode-range:U+0020-007E,U+00B7,U+2013-2014,U+2018-2019,U+201C-201D,U+2026,U+2192,U+2212;}
+@font-face{font-family:'Paper Mono';font-weight:600;font-display:block;src:url('../fonts/PaperMono-600.woff2') format('woff2');unicode-range:U+0020-007E,U+00B7,U+2013-2014,U+2018-2019,U+201C-201D,U+2026,U+2192,U+2212;}
+
+/* ══ TOKEN 共用层 ════════════════════════════════════════════
+   紫色全部取自现网截图实测色簇，非新造色。对比度见 TOKENS.md。
+   —— 森林绿 / 苔绿 / pop 柠檬色系已整体移除，不在本试排出现。 */
+:root{
+  --ink:#16181C;          /* 正文墨      A 16.01:1  B 16.32:1 */
+  --ink2:#5A6070;         /* 次级文字    A  5.66:1  B  5.77:1 */
+  --ink3:#656B78;         /* 三级文字    A  4.94:1  B  5.04:1 */
+  --accent:#504CE8;       /* 强调紫·文字 A  5.34:1  B  5.45:1  ← 现网全局搜索实测主色簇 */
+  --accent-strong:#4B45D6;/* 深强调·小标签 A 6.06:1 B 6.18:1 */
+  --graphic:#5B5BF5;      /* 图形/连接线 A  4.44:1  B  4.53:1（≥3 图形阈值）*/
+  --danger:#B0483F;
+  --sans:'Noto Sans SC','Inter',system-ui,sans-serif;
+  --mono:'Paper Mono','Inter',ui-monospace,monospace;
+}
+/* ── 方向 A · 高明度中性冷灰 ── */
+.tA{ --bg:#F2F3F5; --surface:#FFFFFF; --sunk:#E9EBEF; --line:#DDE0E5; --line2:#CBD0D8; --soft:#EDEDFB; }
+/* ── 方向 B · 保留轻微暖度，去森林绿体系 ── */
+.tB{ --bg:#F7F5F1; --surface:#FFFFFF; --sunk:#EFECE6; --line:#E4E1DB; --line2:#D3CFC7; --soft:#EFEEF9; }
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+body{font-family:var(--sans);color:var(--ink);background:#8A8F98;
+  font-feature-settings:"tnum";-webkit-font-smoothing:antialiased;}
+@page{size:1600px 900px;margin:0;}
+.page{position:relative;width:1600px;height:900px;overflow:hidden;background:var(--bg);
+  padding:52px 68px 46px;display:flex;flex-direction:column;page-break-after:always;break-after:page;}
+.page:last-child{page-break-after:auto;break-after:auto;}
+@media screen{.page{margin:0 auto 22px;box-shadow:0 8px 32px rgba(20,22,28,.22);} body{padding:22px 0;}}
+
+/* ══ 版面通件（M-18：卡片不用描边，用填充微差＋间距分组）══════ */
+.phead{display:flex;justify-content:space-between;align-items:baseline;
+  border-bottom:1px solid var(--line);padding-bottom:11px;flex:none;}
+.eyebrow{font-family:var(--mono);font-weight:600;font-size:11.5px;letter-spacing:.16em;
+  color:var(--accent-strong);text-transform:uppercase;}
+.eyebrow em{font-style:normal;color:var(--ink3);font-weight:500;}
+.pnum{font-family:var(--mono);font-weight:500;font-size:11.5px;letter-spacing:.1em;color:var(--ink3);}
+.ptitle{font-weight:700;font-size:31px;line-height:1.32;letter-spacing:-.01em;margin-top:17px;flex:none;}
+.ptitle.sm{font-size:26px;margin-top:14px;}
+/* M-14：标题高亮控制在一到两个词组，其余深色 */
+.hl{color:var(--accent);}
+.plead{font-size:14px;line-height:1.72;color:var(--ink2);margin-top:8px;max-width:1180px;flex:none;}
+.plead b{color:var(--ink);font-weight:600;}
+.klabel{font-family:var(--mono);font-weight:600;font-size:10.5px;letter-spacing:.13em;
+  color:var(--accent-strong);text-transform:uppercase;}
+.prov{font-size:11px;line-height:1.55;color:var(--ink3);margin-top:7px;flex:none;}
+
+/* ══ P7 共用：真实裁切证据 ═══════════════════════════════════ */
+.p7shot{border-radius:5px;overflow:hidden;background:var(--surface);line-height:0;
+  box-shadow:0 0 0 1px var(--line2);}
+.p7shot img{width:100%;display:block;}
+.p7shot.fade{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent 100%);
+  mask-image:linear-gradient(90deg,#000 88%,transparent 100%);}
+.p7h{font-size:12.5px;font-weight:600;line-height:1.5;margin-bottom:6px;}
+.p7cap{font-size:11px;line-height:1.55;color:var(--ink2);margin-top:5px;}
+.p7cap b{color:var(--ink);font-weight:600;}
+.src{display:block;font-size:10.5px;color:var(--ink3);margin-top:3px;}
+
+/* ══ P7-A · M-01 方向连接（唯一核心机制）════════════════════
+   连接列夹在三栏之间 = 替换隐式关系，不新增第四套流程图。 */
+.p7A{display:grid;grid-template-columns:1fr 104px 292px 104px 1fr;gap:0;
+  margin-top:11px;flex:1;min-height:0;}
+.laneA{display:flex;flex-direction:column;gap:7px;min-width:0;}
+.laneA .p7shot{width:89%;}
+.laneA.mid{background:var(--soft);border-radius:8px;padding:14px 16px;justify-content:flex-start;}
+.laneA.mid .gate{flex:1;justify-content:center;}
+.lh{display:flex;align-items:baseline;gap:8px;border-top:2px solid var(--accent);
+  padding-top:6px;margin-bottom:3px;}
+.lh .st{font-family:var(--mono);font-weight:600;font-size:10.5px;letter-spacing:.1em;
+  color:#fff;background:var(--accent);border-radius:3px;padding:2px 6px;flex:none;}
+.lh b{font-size:13px;font-weight:600;}
+.lh i{font-style:normal;font-size:10.5px;color:var(--ink3);margin-left:auto;font-family:var(--mono);}
+/* 连接件：线两端都落具名物件，方向单向，绝不出现 助手↔页面 */
+.conn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:0 8px;}
+.conn .cl{font-family:var(--mono);font-weight:600;font-size:9.5px;letter-spacing:.06em;
+  color:var(--accent-strong);text-align:center;line-height:1.4;}
+.conn svg{display:block;}
+.p7rule{background:var(--sunk);border-radius:6px;padding:8px 10px;font-size:11px;line-height:1.55;color:var(--ink2);}
+.p7rule b{color:var(--accent);font-weight:600;}
+.gate{display:flex;flex-direction:column;gap:9px;align-items:stretch;}
+.act{background:var(--surface);border-radius:5px;padding:7px 10px;font-size:12px;font-weight:600;text-align:center;}
+.ctaw{background:var(--surface);border-radius:6px;padding:9px;box-shadow:0 0 0 1.5px var(--accent);}
+.ctaw .k{font-family:var(--mono);font-weight:600;font-size:9.5px;letter-spacing:.1em;
+  color:var(--accent-strong);margin-bottom:6px;}
+.ml{font-size:11.5px;line-height:1.62;color:var(--ink2);}
+.ml b{color:var(--ink);font-weight:600;}
+
+/* ══ P7-B · M-03 截图＋图解双层（唯一核心机制）═══════════════ */
+.p7B{display:flex;flex-direction:column;gap:0;margin-top:12px;flex:1;min-height:0;}
+.evrow{flex:none;}
+.p7B .dgm{margin-top:auto;}
+.evrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;}
+.evcol{display:flex;flex-direction:column;gap:7px;min-width:0;}
+.evcol .p7shot{width:93%;}
+.dgm{margin-top:11px;padding-top:11px;border-top:1px solid var(--line);}
+/* 低保真图解：只解释责任结构，不重复截图已给的信息 */
+.dgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:7px;}
+.dbox{background:var(--sunk);border-radius:7px;padding:9px 12px;min-height:88px;
+  display:flex;flex-direction:column;gap:7px;}
+.dbox.on{background:var(--soft);}
+.dtag{font-family:var(--mono);font-weight:600;font-size:9.5px;letter-spacing:.11em;color:var(--accent-strong);}
+.dttl{font-size:13px;font-weight:600;}
+.dwire{display:flex;flex-direction:column;gap:3px;margin-top:1px;}
+.wl{height:6px;border-radius:2px;background:var(--line2);}
+.wl.a{background:var(--graphic);opacity:.85;}
+.wl.s{width:52%;}.wl.m{width:74%;}.wl.xs{width:34%;}
+.dnote{font-size:11px;line-height:1.55;color:var(--ink2);margin-top:auto;}
+.dnote b{color:var(--ink);font-weight:600;}
+
+/* ══ P1 封面 · 压缩主张 ＋ 一张强产品证据落地 ═════════════════ */
+.cover{padding:0;}
+.cvin{flex:1;display:grid;grid-template-columns:1fr 726px;min-height:0;}
+.cvL{padding:50px 44px 42px 68px;display:flex;flex-direction:column;justify-content:space-between;}
+.cvR{position:relative;background:var(--sunk);overflow:hidden;display:flex;/* 有意出血，父级裁切 */
+  align-items:center;justify-content:flex-start;}
+.cvR img{width:840px;max-width:none;display:block;border-radius:8px 0 0 8px;
+  box-shadow:0 2px 40px rgba(20,22,28,.16);margin-left:38px;}
+.cvkick{font-family:var(--mono);font-weight:600;font-size:12px;letter-spacing:.19em;color:var(--accent);}
+.cvtitle{font-size:58px;font-weight:700;line-height:1.16;letter-spacing:-.022em;margin-top:16px;}
+.cvsub{font-size:15px;line-height:1.8;color:var(--ink2);margin-top:18px;max-width:560px;}
+.cvstrat{margin-top:22px;padding-left:15px;border-left:3px solid var(--accent);
+  font-size:13px;line-height:1.78;color:var(--ink2);max-width:560px;}
+.cvtoc{margin-top:0;}
+.cvtoc ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:7px 26px;margin-top:11px;max-width:560px;}
+.cvtoc li{font-size:12px;color:var(--ink2);display:flex;gap:9px;align-items:baseline;}
+.cvtoc li span{font-family:var(--mono);font-weight:600;font-size:10.5px;color:var(--accent-strong);}
+.cvmeta{margin-top:0;padding-top:18px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:flex-end;gap:24px;}
+.cvtop{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:38px;}
+
+/* ══ P10 · M-02 降保真结构图 ＋ M-18 去描边 ════════════════ */
+.fnl{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;flex:none;}
+.fn{background:var(--sunk);border-radius:6px;padding:10px 11px 11px;}
+.fn.on{background:var(--soft);}
+.fn.on .ft{color:var(--accent);}
+.fs{font-family:var(--mono);font-weight:600;font-size:10px;letter-spacing:.1em;color:var(--ink3);}
+.ft{font-size:13.5px;font-weight:600;margin-top:4px;}
+.fx{font-size:10.5px;color:var(--ink2);margin-top:3px;line-height:1.45;}
+.mgrid{display:grid;grid-template-columns:1.32fr 1fr;gap:26px;flex:none;}
+.mrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.chip{font-size:11px;background:var(--sunk);border-radius:4px;padding:4px 9px;color:var(--ink2);}
+.chip.g{background:var(--soft);color:var(--accent-strong);}
+.ev{font-size:10.5px;line-height:1.6;color:var(--ink3);}
+.ctrl{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:9px;}
+.cbox{background:var(--sunk);border-radius:6px;padding:10px 12px;}
+.cbox .sn{font-family:var(--mono);font-weight:600;font-size:9.5px;letter-spacing:.11em;color:var(--accent-strong);}
+.cbox .stt{font-size:13px;font-weight:600;margin-top:3px;}
+.cbox .sx{font-size:11px;line-height:1.55;color:var(--ink2);margin-top:4px;}
+.cbox .sx b{color:var(--ink);font-weight:600;}
+table.phase{width:100%;border-collapse:collapse;margin-top:8px;font-size:11.5px;}
+table.phase th{text-align:left;font-weight:600;font-size:10px;letter-spacing:.1em;
+  color:var(--ink3);font-family:var(--mono);text-transform:uppercase;padding:0 10px 6px 0;}
+table.phase td{padding:7px 10px 7px 0;color:var(--ink2);vertical-align:top;line-height:1.5;}
+table.phase tbody tr:nth-child(odd){background:var(--sunk);}
+table.phase td:first-child{padding-left:9px;border-radius:4px 0 0 4px;}
+table.phase td:last-child{border-radius:0 4px 4px 0;}
+table.phase td.p{font-family:var(--mono);font-weight:600;font-size:11px;color:var(--accent-strong);white-space:nowrap;}
+table.phase td.k{color:var(--ink);}
+.secline{padding-top:13px;border-top:1px solid var(--line);}
+.fnl{flex:none}
+.p10{display:flex;flex-direction:column;flex:1;min-height:0;justify-content:space-between;gap:14px;}
+.tmark{display:inline-block;font-family:var(--mono);font-weight:600;font-size:9.5px;
+  letter-spacing:.1em;color:#fff;background:var(--accent);border-radius:3px;padding:2px 6px;margin-left:8px;}
+</style>
+</head>
+<body>
+
+<!-- ════════════════ P7-A · M-01 方向连接版 · token A 冷灰 ════════════════ -->
+<section class="page tA">
+  <div class="phead">
+    <div class="eyebrow">07 <em>／ 界面二 · S4 → 用户确认 → S5</em></div>
+    <div class="pnum">07 / 11</div>
+  </div>
+  <h2 class="ptitle sm">助手负责理解与解释，<span class="hl">用户负责校正与确认</span>，页面负责确定性执行</h2>
+  <p class="prov">三栏取自原型的同一次运行 · 任务原句「把访谈视频转成带时间戳的中文文本，需要区分说话人」 · 只裁切未改 UI · 助手为确定性关键词解析</p>
+
+  <div class="p7A">
+    <!-- 01 助手 -->
+    <div class="laneA">
+      <div class="lh"><span class="st">01</span><b>助手 · 理解与解释</b><i>S4 助手侧栏</i></div>
+      <div>
+        <div class="p7h">任务拆解 → 可编辑条件</div>
+        <div class="p7shot"><img src="../assets/p07/c1_S4_任务拆解与可编辑条件.png" alt="任务拆解与可编辑条件"></div>
+        <div class="p7cap">一句自然语言被拆成 6 个条件，<b>每个都带删除按钮</b>；助手同时声明「其中 1 项条件在算子元数据中未声明」。</div>
+      </div>
+      <div>
+        <div class="p7h">推荐依据逐条落到字段</div>
+        <div class="p7shot"><img src="../assets/p07/c2_S4_推荐依据_候选一.png" alt="候选一的逐条证据"></div>
+        <div class="p7cap">本方案不给评分，改为逐条证据——每一条都指向一个<b>可以回到详情页核对的字段</b>。
+          <span class="src">灰色虚线「已声明」是中性信息行：任务未提出格式要求，该字段只说明已声明，不计入四态。</span></div>
+      </div>
+      <div>
+        <div class="p7h">「未声明」独立成一态</div>
+        <div class="p7shot"><img src="../assets/p07/c3u_S4_未声明行.png" alt="未声明证据行"></div>
+        <div class="p7rule" style="margin-top:6px">本方案将<b>「未声明」独立呈现</b>，以避免被误读为「不满足」。
+          <span class="src">本次任务未触发「不满足」；该状态的原型规则触发检查记录见答辩备查材料。</span></div>
+      </div>
+    </div>
+
+    <!-- 连接件 1：助手 → 用户 -->
+    <div class="conn">
+      <div class="cl">候选与证据</div>
+      <svg width="92" height="16" viewBox="0 0 92 16" aria-label="助手输出候选与证据，流向用户">
+        <line x1="0" y1="8" x2="76" y2="8" stroke="#5B5BF5" stroke-width="2"/>
+        <path d="M76 2 L90 8 L76 14 Z" fill="#5B5BF5"/>
+      </svg>
+    </div>
+
+    <!-- 02 用户 -->
+    <div class="laneA mid">
+      <div class="lh" style="justify-content:center"><span class="st">02</span><b>用户 · 校正与确认</b></div>
+      <div class="gate">
+        <div class="act">删掉不要的条件</div>
+        <div class="act">改掉解析错的条件</div>
+        <div class="ctaw">
+          <div class="k">真实操作节点</div>
+          <div class="p7shot"><img src="../assets/p07/c4_S4_确认CTA.png" alt="在算子广场查看候选"></div>
+        </div>
+        <div class="ml">界面原文：<b>「助手不直接改动页面，这一步由你确认。」</b><br>本方案在 P1 保留这一次用户确认，再把条件作为查询参数回填为页面状态；P2 才讨论助手直接操作页面。</div>
+      </div>
+    </div>
+
+    <!-- 连接件 2：用户确认 → 页面 -->
+    <div class="conn">
+      <div class="cl">用户确认后的条件</div>
+      <svg width="92" height="16" viewBox="0 0 92 16" aria-label="用户确认后的条件，流向页面">
+        <line x1="0" y1="8" x2="76" y2="8" stroke="#5B5BF5" stroke-width="2"/>
+        <path d="M76 2 L90 8 L76 14 Z" fill="#5B5BF5"/>
+      </svg>
+    </div>
+
+    <!-- 03 页面 -->
+    <div class="laneA">
+      <div class="lh"><span class="st">03</span><b>页面 · 确定性执行</b><i>S5 条件回填</i></div>
+      <div>
+        <div class="p7h">条件成为页面上的确定性筛选，计数保留分母</div>
+        <div class="p7shot fade"><img src="../assets/p07/c5_S5_计数与筛选与条件行.png" alt="计数、筛选条同步与条件 chips 行"></div>
+        <div class="p7shot"><img src="../assets/p07/c7_S5_确定性筛选结果.png" alt="确定性筛选结果卡片"></div>
+        <div class="p7cap">筛选条同步高亮，chips 行标注<b>来自 AI 帮我选算子</b>，来源可追；条件写进 URL，刷新可复现。
+          <span class="src">右缘渐隐 = 裁切边界，非界面末端。</span></div>
+      </div>
+      <div>
+        <div class="p7h">实线 chip = 已确认；虚线 chip = 未声明</div>
+        <div class="p7shot"><img src="../assets/p07/c6_S5_未声明chip与清空条件.png" alt="条件 chip 与清空条件"></div>
+      </div>
+      <div>
+        <div class="p7h">筛出的就是助手推荐的那两个算子</div>
+        <div class="p7shot"><img src="../assets/p07/c7_S5_确定性筛选结果.png" alt="确定性筛选结果卡片"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ P7-B · M-03 截图＋图解双层 · token B 暖中性 ════════════════ -->
+<section class="page tA">
+  <div class="phead">
+    <div class="eyebrow">07 <em>／ 界面二 · S4 → 用户确认 → S5</em></div>
+    <div class="pnum">07 / 11</div>
+  </div>
+  <h2 class="ptitle sm">助手负责理解与解释，<span class="hl">用户负责校正与确认</span>，页面负责确定性执行</h2>
+  <p class="prov">三栏取自原型的同一次运行 · 任务原句「把访谈视频转成带时间戳的中文文本，需要区分说话人」 · 只裁切未改 UI · 助手为确定性关键词解析</p>
+
+  <div class="p7B">
+    <!-- 上层：真实截图负责证明「已经做出来了」 -->
+    <div class="evrow">
+      <div class="evcol">
+        <div class="p7h">01　助手拆解任务并逐条给出证据</div>
+        <div class="p7shot"><img src="../assets/p07/c1_S4_任务拆解与可编辑条件.png" alt="任务拆解与可编辑条件"></div>
+        <div class="p7shot"><img src="../assets/p07/c2_S4_推荐依据_候选一.png" alt="候选一的逐条证据"></div>
+        <div class="p7cap">一句自然语言被拆成 6 个条件，<b>每个都带删除按钮</b>；不给评分，改为逐条证据——每一条都指向一个<b>可以回到详情页核对的字段</b>。
+          <span class="src">灰色虚线「已声明」是中性信息行：任务未提出格式要求，不计入四态。</span></div>
+      </div>
+      <div class="evcol">
+        <div class="p7h">02　用户确认，这一步不可省略</div>
+        <div class="p7shot"><img src="../assets/p07/c4_S4_确认CTA.png" alt="在算子广场查看候选"></div>
+        <div class="p7shot"><img src="../assets/p07/c3u_S4_未声明行.png" alt="未声明证据行"></div>
+        <div class="p7shot"><img src="../assets/p07/c6_S5_未声明chip与清空条件.png" alt="条件 chip 与清空条件"></div>
+        <div class="p7cap">界面原文：<b>「助手不直接改动页面，这一步由你确认。」</b>
+          本方案将<b>「未声明」独立呈现</b>，以避免被误读为「不满足」。
+          <span class="src">本次任务未触发「不满足」；触发检查记录见答辩备查材料。</span></div>
+      </div>
+      <div class="evcol">
+        <div class="p7h">03　条件回填为页面上的确定性筛选</div>
+        <div class="p7shot fade"><img src="../assets/p07/c5_S5_计数与筛选与条件行.png" alt="计数、筛选条同步与条件 chips 行"></div>
+        <div class="p7shot"><img src="../assets/p07/c7_S5_确定性筛选结果.png" alt="确定性筛选结果卡片"></div>
+        <div class="p7cap">筛选条同步高亮，chips 行标注<b>来自 AI 帮我选算子</b>；条件写进 URL，刷新可复现。
+          <span class="src">右缘渐隐 = 裁切边界，非界面末端。</span></div>
+      </div>
+    </div>
+
+    <!-- 下层：低保真图解只解释责任结构，不重复截图已给的信息 -->
+    <div class="dgm">
+      <span class="klabel">责任结构图解</span><span class="tmark">低保真 · 非界面</span>
+      <div class="dgrid">
+        <div class="dbox">
+          <div class="dtag">助手</div><div class="dttl">理解与解释</div>
+          <div class="dwire"><div class="wl m"></div><div class="wl a s"></div><div class="wl m"></div><div class="wl xs"></div></div>
+          <div class="dnote">输出候选与证据。<b>不写入页面状态。</b></div>
+        </div>
+        <div class="dbox on">
+          <div class="dtag">用户</div><div class="dttl">校正与确认</div>
+          <div class="dwire"><div class="wl xs"></div><div class="wl a"></div></div>
+          <div class="dnote"><b>唯一的写入授权点。</b>删除、改写、确认，三种操作都在这里发生。</div>
+        </div>
+        <div class="dbox">
+          <div class="dtag">页面</div><div class="dttl">确定性执行</div>
+          <div class="dwire"><div class="wl a m"></div><div class="wl"></div><div class="wl s"></div><div class="wl"></div></div>
+          <div class="dnote">只接受<b>已确认的条件</b>，结果可由 URL 复现。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ P1-A · 压缩主张＋强产品证据 · token A 冷灰 ════════════════ -->
+<section class="page cover tA">
+  <div class="cvin">
+    <div class="cvL">
+      <div class="cvtop">
+        <div class="eyebrow">字节跳动 · 火山引擎 <em>／ 产品设计笔试 · 题目二</em></div>
+        <div class="pnum">01 / 11</div>
+      </div>
+      <div class="cvkick">数据 - 算子广场设计改版</div>
+      <h1 class="cvtitle">任务驱动的<br><span class="hl">算子发现与验证</span>体验</h1>
+      <p class="cvsub">从「我有一个数据处理任务」出发，更快找到适配算子、看懂适配证据，并在不确定时低成本验证。</p>
+      <div class="cvstrat">保留火山的轻量视觉，采用阿里的字段对齐纪律，引入腾讯的情境任务入口；<br>
+        全局搜索负责找入口，算子广场负责做选择，火山助手负责理解复杂任务。</div>
+      <div class="cvtoc">
+        <span class="klabel">目录</span>
+        <ul>
+          <li><span>02</span>现状核对</li><li><span>03</span>四个断点</li><li><span>04</span>机制矩阵</li>
+          <li><span>05</span>方案总览</li><li><span>06</span>界面一 · 广场默认态</li><li><span>07</span>界面二 · AI 条件回填</li>
+          <li><span>08</span>界面三 · 详情验证态</li><li><span>09</span>关键决策三则</li><li><span>10</span>平台视角</li>
+          <li><span>11</span>诚实边界</li>
+        </ul>
+      </div>
+      <div class="cvmeta">
+        <div style="font-size:13px;color:var(--ink2);line-height:1.7">
+          <b style="color:var(--ink);font-weight:600;font-size:15px">李宜臻　Yeezeon Li</b><br>
+          香港理工大学 · 多媒体创娱理学硕士 · 2027 届
+        </div>
+        <div style="font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--ink3);text-align:right;line-height:1.8">
+          核对范围　个人账号 · 华南 1（广州）· 版本 0.7.2 · 在线 Tab<br>
+          界面为高保真原型截图，左下角常驻「方案示意数据 / 非现网统计」
+        </div>
+      </div>
+    </div>
+    <div class="cvR"><img src="../../artifacts/S5_条件回填结果.png" alt="界面二 · AI 条件回填结果"></div>
+  </div>
+</section>
+
+
+<!-- ════════════════ P10-A · M-02＋M-18＋M-19 · token A 冷灰 ════════════════ -->
+<section class="page tA">
+  <div class="phead">
+    <div class="eyebrow">10 <em>／ 平台视角</em></div>
+    <div class="pnum">10 / 11</div>
+  </div>
+  <h2 class="ptitle">这套改动<span class="hl">作用在漏斗的哪一段</span></h2>
+  <p class="plead">北极星不是「流程更完整」，而是<b>首次成功接入率更高、首次接入耗时更短</b>。以下全部为待验证假设，<b>不在没有数据时填入虚构数字</b>。落地建议优先 P0 / P1；P3 是否继续投入，应结合使用率、任务完成情况与成本数据判断。</p>
+
+  <div class="p10">
+  <div class="fnl">
+    <div class="fn"><div class="fs">01</div><div class="ft">看到算子</div><div class="fx">分组与索引</div></div>
+    <div class="fn on"><div class="fs">02</div><div class="ft">找到候选</div><div class="fx">组合筛选 · AI 回填</div></div>
+    <div class="fn on"><div class="fs">03</div><div class="ft">进入详情</div><div class="fx">四件事前置后的点击更准</div></div>
+    <div class="fn on"><div class="fs">04</div><div class="ft">选择 API Key</div><div class="fx">预检拦截无效请求</div></div>
+    <div class="fn on"><div class="fs">05</div><div class="ft">首次成功调用</div><div class="fx">样例试跑降低不确定性</div></div>
+    <div class="fn"><div class="fs">06</div><div class="ft">重复调用</div><div class="fx">—</div></div>
+    <div class="fn"><div class="fs">07</div><div class="ft">实际消耗</div><div class="fx">—</div></div>
+  </div>
+
+  <div class="mgrid">
+    <div>
+      <div class="klabel">主指标</div>
+      <div class="mrow">
+        <span class="chip g">首次成功调用率</span><span class="chip g">广场 → 首次成功调用耗时</span>
+        <span class="chip">详情 → API 接入转化率</span><span class="chip">API 接入 → 首次成功调用转化率</span>
+      </div>
+      <div class="klabel" style="margin-top:13px">过程指标</div>
+      <div class="mrow">
+        <span class="chip">零结果率</span><span class="chip">查询改写次数</span><span class="chip">筛选使用率</span>
+        <span class="chip">预检拦截的无效请求数</span><span class="chip">样例试跑完成率</span>
+      </div>
+    </div>
+    <div>
+      <div class="klabel" style="color:var(--danger)">护栏（需与主指标同时看）</div>
+      <div class="mrow">
+        <span class="chip">试跑资源成本与 P95 延迟</span><span class="chip">AI 条件修正率</span>
+        <span class="chip">验证后仍发生的 400 错误率</span><span class="chip">试跑对付费调用的蚕食</span>
+      </div>
+      <div class="ev" style="margin-top:10px">ROI 表达框架：增量成功接入收益 + 支持成本下降 + 算子上架效率提升 − 研发测试投入 − 推理 / 运行资源 − 元数据治理。</div>
+    </div>
+  </div>
+
+  <div class="secline">
+    <span class="klabel">样例试跑的成本谁承担 · 四道控制</span>
+    <div class="ctrl">
+      <div class="cbox"><div class="sn">控制 01</div><div class="stt">试点范围</div><div class="sx">先选 <b>2–3 个元数据成熟、成本可控</b>的算子，不全量铺开。</div></div>
+      <div class="cbox"><div class="sn">控制 02</div><div class="stt">输入与配额</div><div class="sx">默认只跑<b>平台内置小样例</b>；用户输入试跑设账号级配额。</div></div>
+      <div class="cbox"><div class="sn">控制 03</div><div class="stt">成本可见</div><div class="sx">运行前显示<b>预计成本</b>；高成本算子只做契约预检。</div></div>
+      <div class="cbox"><div class="sn">控制 04</div><div class="stt">计费口径</div><div class="sx">明确试跑<b>是否计费</b>，避免免费试跑替代正常付费调用。</div></div>
+    </div>
+  </div>
+
+  <div class="secline">
+    <span class="klabel">分期与上线门槛</span><span class="tmark">★ = 本方案建议的起点</span>
+    <table class="phase">
+      <thead><tr><th style="width:158px">阶段</th><th style="width:400px">范围</th><th style="width:132px">开发 / 测试</th><th>什么时候才值得做</th></tr></thead>
+      <tbody>
+        <tr><td class="p">★ P0 数据底座</td><td class="k">处理目标、输入输出标准化、字段完整度与行为埋点</td><td>中 / 中</td><td>前置条件：没有它，后面三期都建在沙上</td></tr>
+        <tr><td class="p">★ P1 发现与判断</td><td class="k">结构化卡片、组合筛选、任务能力索引、样例前置、助手深链接</td><td>中 / 中</td><td>算子规模增长、查询改写或多维查找明显时</td></tr>
+        <tr><td class="p">P2 契约预检</td><td class="k">Schema 驱动表单、必填 / 格式 / 长度 / 错误反馈</td><td>中高 / 高</td><td>参数、格式、权限类失败占比高时；从成熟算子试点</td></tr>
+        <tr><td class="p">P3 运行与 AI 闭环</td><td class="k">真实试跑、助手操作页面、解释与追问</td><td>高 / 高</td><td>详情 → 首次成功调用流失明显、深链接点击率高时</td></tr>
+      </tbody>
+    </table>
+  </div>
+  </div>
+</section>
+
+
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>算子广场 · 交互原型（S0–S8）</title>
+<link rel="stylesheet" href="styles/volcano-console.css" />
+</head>
+<body>
+
+<!-- 图标家族：单一线性族 · 统一 1.5 线宽 · 不混用 emoji -->
+<svg class="sr" aria-hidden="true"><defs>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+  <symbol id="i-chev-d" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+  <symbol id="i-chev-u" viewBox="0 0 24 24"><path d="m6 14.5 6-6 6 6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5 13.9 9l5.5 1.9-5.5 1.9L12 18.5 10.1 12.8 4.6 10.9 10.1 9z"/><path d="M18.5 3.5v3M20 5h-3"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.4"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 8h11l-3-3M17 16H6l3 3"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke-dasharray="2 3"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 4 8 4-8 4-8-4z"/><path d="m4 12.5 8 4 8-4"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6.5" rx="7" ry="3"/><path d="M5 6.5v11c0 1.7 3.1 3 7 3s7-1.3 7-3v-11"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3.5 20 8v8l-8 4.5L4 16V8z"/><path d="M4 8l8 4.5L20 8M12 12.5v8"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3.5" y="6" width="12" height="12" rx="2.5"/><path d="m15.5 12 5-3v6z"/></symbol>
+  <symbol id="i-audio" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="10" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4.5 17 5-4.5 4 3.5 3-2.5 3 3"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M5.5 6.5h13M12 6.5V18M8.5 18h7"/></symbol>
+  <symbol id="i-vector" viewBox="0 0 24 24"><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="6.5" r="2.5"/><path d="M8.7 15.3 15.3 8.7"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.6a2.4 2.4 0 1 1 3.1 2.4c-.6.2-.8.7-.8 1.3v.4M12 16.6v.3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6.5 10a5.5 5.5 0 0 1 11 0c0 4 1.5 5.5 1.5 5.5H5S6.5 14 6.5 10z"/><path d="M10 18.5a2.2 2.2 0 0 0 4 0"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M4.5 12h14m-5-5 5 5-5 5"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19.5 12h-14m5-5-5 5 5 5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m10 8.5 6 3.5-6 3.5z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5M13.5 4l-3 16"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M5 14v5h14v-5"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12h13m-5.5-5.5L18.5 12l-6 5.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M9 5v14"/></symbol>
+</defs></svg>
+
+<div class="app" id="app">
+
+  <!-- ══ TopBar ══ -->
+  <header class="topbar">
+    <button class="hamburger" aria-label="展开导航"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 26 24" aria-hidden="true" style="stroke:none">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1664ff"/><stop offset="1" stop-color="#3ec6f0"/></linearGradient>
+          <linearGradient id="g2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1a54e8"/><stop offset="1" stop-color="#7b5cff"/></linearGradient>
+        </defs>
+        <path d="M7 24 0 24 5.5 8.5 11 24z" fill="url(#g1)"/>
+        <path d="M26 24 10 24 18 1z" fill="url(#g2)"/>
+      </svg>
+      <span>AI 数据湖服务</span>
+      <span class="divider"></span>
+    </div>
+    <nav class="topnav"><a href="#" class="on">控制台</a><a href="#">算子体验</a><a href="#">文档</a></nav>
+    <div class="spacer"></div>
+    <button class="selector">default（默认项目）<svg class="icon icon-sm" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
+    <button class="selector">华南 1（广州）<svg class="icon icon-sm" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
+    <!-- 全局搜索：找入口，不负责算子选型 -->
+    <button class="gsearch" title="全局搜索：产品 / 控制台 / 资源 / API / 文档"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span>控制台、资源、API</span></button>
+    <button class="topicon" aria-label="通知"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></button>
+    <a class="toplink" href="#">费用</a>
+    <a class="toplink" href="#">备案</a>
+    <span class="avatar">手</span>
+  </header>
+
+  <div class="shell">
+    <!-- ══ SideNav ══ -->
+    <aside class="sidenav">
+      <div class="nav-sec">
+        <button class="nav-head"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg>算子服务<svg class="icon icon-sm chev" aria-hidden="true"><use href="#i-chev-u"/></svg></button>
+        <button class="nav-item on" aria-current="page">算子广场</button>
+        <button class="nav-item">服务列表</button>
+        <button class="nav-item">API Key 管理</button>
+      </div>
+      <div class="nav-sec">
+        <button class="nav-head"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>数据集<svg class="icon icon-sm chev" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
+      </div>
+      <div class="nav-sec">
+        <button class="nav-head"><svg class="icon" aria-hidden="true"><use href="#i-db"/></svg>湖管理<svg class="icon icon-sm chev" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
+      </div>
+      <div class="nav-foot"><svg class="icon" aria-hidden="true"><use href="#i-panel"/></svg></div>
+    </aside>
+
+    <!-- ══ Main ══ -->
+    <main class="main">
+      <div class="panel">
+
+        <!-- 环境条：沿用现网工具栏（结果范围，不是分类） -->
+        <div class="envbar">
+          <span class="env-count">算子 <b id="envCount">22</b> 个</span>
+          <span class="env-scope" id="envScopeNote">当前可见</span>
+          <span class="vline"></span>
+          <span style="font-size:13px;color:var(--t3);display:inline-flex;align-items:center;gap:4px">运行方式<svg class="icon icon-sm hint-i" aria-hidden="true"><use href="#i-info"/></svg></span>
+          <div class="segment" id="runSeg" role="tablist" aria-label="运行方式">
+            <button class="on" role="tab" aria-selected="true" data-run="online">在线</button>
+            <button role="tab" aria-selected="false" data-run="offline">离线</button>
+          </div>
+          <div class="spacer"></div>
+          <button class="env-ctl">版本：0.7.2<svg class="icon icon-sm" aria-hidden="true"><use href="#i-swap"/></svg></button>
+          <!-- 现网此处是模态锚点；改版后锚点随主分组轴 = 处理目标 -->
+          <button class="env-ctl" id="anchorBtn">跳至处理目标<svg class="icon icon-sm" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
+          <button class="env-ctl"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-help"/></svg>帮助</button>
+        </div>
+
+        <!-- 发现区：广场搜索（快速路径） + AI 入口（辅助路径） -->
+        <section class="discovery">
+          <div class="scope-line"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-search"/></svg>范围：<b>当前算子广场</b>　·　华南 1（广州）· 版本 0.7.2 · 在线</div>
+          <div class="search-row">
+            <div class="plaza-search" id="searchWrap">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+              <input id="q" type="search" placeholder="搜索算子名称、处理目标、输入输出格式" aria-label="在当前算子广场内搜索" autocomplete="off" />
+              <button class="clear-btn" id="qClear" aria-label="清空搜索"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-close"/></svg></button>
+            </div>
+            <button class="ai-entry" id="aiEntry">
+              <svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>AI 帮我选算子
+            </button>
+          </div>
+          <div class="examples">
+            <button class="ex-chip" data-ex="访谈视频转带时间戳文本">访谈视频转带时间戳文本</button>
+            <button class="ex-chip" data-ex="图片重采样到指定尺寸">图片重采样到指定尺寸</button>
+            <button class="ex-chip" data-ex="从 TOS 数据中做向量检索">从 TOS 数据中做向量检索</button>
+          </div>
+
+          <!-- Coach mark：定位在发现区下方右侧，箭头朝上指向 AI 按钮，绝不覆盖任何点击目标 -->
+          <div class="coach" id="coach" hidden>
+            <button class="close" id="coachClose" aria-label="关闭引导"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-close"/></svg></button>
+            <b>不知道选哪个算子？</b>描述任务，我来帮你找。
+          </div>
+        </section>
+
+        <!-- 筛选条：处理目标为主轴，模态等为交叉筛选 -->
+        <div class="filterbar">
+          <span class="f-label">处理目标</span>
+          <div id="goalFilters" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+          <span class="f-sep"></span>
+          <button class="chipbtn" data-facet="inMode">输入模态<svg class="icon icon-sm" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
+          <button class="chipbtn" data-facet="outMode">输出模态<svg class="icon icon-sm" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
+          <button class="chipbtn" data-facet="fmt">输入/输出格式<svg class="icon icon-sm" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
+          <button class="chipbtn" data-facet="more">更多<svg class="icon icon-sm" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
+          <div class="viewtoggle">
+            <button class="vbtn on" id="viewGrid" aria-label="卡片视图" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></button>
+            <button class="vbtn" id="viewList" aria-label="紧凑列表" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></button>
+          </div>
+        </div>
+
+        <!-- S5：AI 回填后的已应用条件 -->
+        <div class="applied" id="appliedBar">
+          <span class="from"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-spark"/></svg>来自 AI 帮我选算子</span>
+          <div id="appliedConds" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+          <button class="reset" id="resetAll">清空条件</button>
+        </div>
+
+        <!-- 次级模块：任务能力索引（默认折叠） -->
+        <div class="taskindex" id="taskIndex">
+          <button class="ti-head" id="tiToggle" aria-expanded="false">
+            <svg class="icon" aria-hidden="true" style="color:var(--t3)"><use href="#i-grid"/></svg>
+            <span class="t">任务能力索引</span>
+            <span class="s">按处理目标 × 输入输出形态查看当前范围候选</span>
+            <span class="r">展开<svg class="icon icon-sm chev" aria-hidden="true"><use href="#i-chev-d"/></svg></span>
+          </button>
+          <div class="ti-body">
+            <p class="ti-note">单元格数字 = <b>当前范围（华南 1 · 0.7.2 · 在线 · 当前账号）</b>内的候选数量，非平台全量能力。点击单元格转为筛选条件。</p>
+            <div id="matrixMount"></div>
+            <div class="legend">
+              <span><i style="background:#dbe7ff"></i>当前范围有候选</span>
+              <span><i style="background:#f2f3f5"></i>当前筛选无结果</span>
+              <span><i style="background:#fdf6e8"></i>字段未声明</span>
+              <span><i style="background:repeating-linear-gradient(45deg,#f7f8fa,#f7f8fa 3px,#e9eaee 3px,#e9eaee 6px)"></i>当前账号不可见</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 结果区 -->
+        <div class="results" id="results"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 对比抽屉触发条 -->
+  <div class="cmpbar" id="cmpBar">
+    <span>已选 <b id="cmpCount">0</b> 个可比算子</span>
+    <button class="clr" id="cmpClear">清空</button>
+    <button class="go" id="cmpGo">对比所选</button>
+  </div>
+
+  <!-- 组合筛选弹层：确定性、本地即时，不调用模型 -->
+  <div class="facet-pop" id="facetPop" hidden role="dialog" aria-label="筛选条件"></div>
+  <div class="anchor-pop" id="anchorPop" hidden role="menu" aria-label="跳至处理目标"></div>
+
+  <!-- 对比抽屉：只比较同任务候选，不跨计价单位横比价格 -->
+  <div class="layer-scrim" id="cmpScrim"></div>
+  <aside class="compare-drawer" id="cmpDrawer" aria-hidden="true" aria-label="算子对比">
+    <div class="compare-head">
+      <div><span class="eyebrow">任务适配证据</span><h2>对比所选算子</h2></div>
+      <button class="dr-close" id="cmpClose" aria-label="关闭对比"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <p class="compare-note">先比较任务适配、输入输出与关键限制；不同计价单位不做数字排序。</p>
+    <div class="compare-body" id="compareBody"></div>
+  </aside>
+
+  <!-- 详情验证态：快速验证是可选路径，API 接入始终可直达 -->
+  <section class="detail-view" id="detailView" aria-hidden="true" aria-label="算子详情验证态">
+    <div class="detail-top">
+      <button class="back-btn" id="detailBack"><svg class="icon"><use href="#i-arrow-l"/></svg>返回算子广场</button>
+      <span class="detail-crumb">算子服务 / 算子广场 / <b id="detailCrumbName">算子详情</b></span>
+      <div class="spacer"></div>
+      <button class="btn-secondary" id="detailQuick"><svg class="icon icon-sm"><use href="#i-play"/></svg>快速验证</button>
+      <button class="btn-primary" id="detailAPI"><svg class="icon icon-sm"><use href="#i-code"/></svg>API 接入</button>
+    </div>
+    <div class="detail-shell">
+      <nav class="detail-nav" aria-label="详情目录">
+        <a href="#detailOverview" class="on">概览</a>
+        <a href="#detailSample">平台样例</a>
+        <a href="#detailContract">契约预检</a>
+        <a href="#detailRun">样例试跑</a>
+        <a href="#detailAccess">API 接入</a>
+      </nav>
+      <div class="detail-content">
+        <section class="detail-hero" id="detailOverview">
+          <span class="detail-icon"><svg class="icon"><use href="#i-audio"/></svg></span>
+          <div class="detail-title-wrap"><span class="eyebrow">识别与提取 · 在线</span><h1 id="detailName">语音转文字</h1><p id="detailDesc"></p></div>
+          <span class="detail-status"><i></i>当前可用</span>
+        </section>
+        <div class="detail-grid">
+          <section class="detail-card detail-card--wide" id="detailSample">
+            <div class="section-head"><div><span class="step">判断证据</span><h2>平台样例</h2></div><span class="evidence-tag">不验证用户输入</span></div>
+            <div class="sample-demo"><div class="waveform" aria-label="平台样例音频波形"></div><button class="sample-play"><svg class="icon"><use href="#i-play"/></svg></button><div><b>访谈片段 · 00:42</b><p>输出示例包含分句文本与句级时间戳，帮助确认结果结构。</p></div></div>
+          </section>
+          <section class="detail-card" id="detailContract">
+            <div class="section-head"><div><span class="step">可选 · 低成本</span><h2>契约预检</h2></div><span class="status-pill neutral">尚未执行</span></div>
+            <label class="field"><span>输入文件</span><div class="upload-field"><svg class="icon icon-sm"><use href="#i-upload"/></svg><span id="fileLabel">interview_sample.mp4</span><button>替换</button></div></label>
+            <div class="form-row"><label class="field"><span>语言</span><select><option>中文（普通话）</option><option>自动识别</option></select></label><label class="field"><span>时间戳</span><select><option>句级</option><option>词级</option></select></label></div>
+            <button class="btn-secondary full" id="precheckBtn">运行预检</button>
+            <div class="check-result" id="checkResult" hidden></div>
+          </section>
+          <section class="detail-card" id="detailRun">
+            <div class="section-head"><div><span class="step">可选 · 真实调用</span><h2>样例试跑</h2></div><span class="status-pill neutral" id="runStatus">等待预检</span></div>
+            <p class="detail-copy">预检通过后可使用平台内置小样例运行。真实调用涉及权限与资源；正式落地需展示计费并设置账号限额。</p>
+            <button class="btn-primary full" id="sampleRunBtn" disabled><svg class="icon icon-sm"><use href="#i-play"/></svg>运行平台小样例</button>
+            <div class="run-result" id="runResult" hidden></div>
+          </section>
+          <section class="detail-card detail-card--wide access-card" id="detailAccess">
+            <div><span class="step">始终可直达</span><h2>API 接入</h2><p>已明确适配时，无需经过验证即可继续现有 API Key 与代码接入路径。</p></div>
+            <ol class="access-steps"><li><b>1</b><span>选择 API Key</span></li><li><b>2</b><span>复制请求代码</span></li><li><b>3</b><span>发起首次调用</span></li></ol>
+            <button class="btn-primary" id="accessCTA">开始 API 接入<svg class="icon icon-sm"><use href="#i-arrow-r"/></svg></button>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="scrim" id="scrim"></div>
+
+  <!-- ══ 火山助手侧栏（复用现有助手，不新建第二个聊天窗） ══ -->
+  <aside class="drawer" id="drawer" aria-label="火山助手" aria-hidden="true">
+    <div class="dr-head">
+      <span class="dr-title"><span class="badge"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-spark"/></svg></span>火山助手 · 算子广场</span>
+      <button class="dr-close" id="drClose" aria-label="关闭助手"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="dr-scope">
+      <div class="row">
+        <span class="lbl">检索范围</span>
+        <div class="scope-seg" id="scopeSeg">
+          <button class="on" data-scope="plaza">当前算子广场</button>
+          <button data-scope="all">火山引擎全平台</button>
+        </div>
+      </div>
+      <div class="ctxtags">
+        <span class="ctxtag">AI 数据湖服务</span><span class="ctxtag">华南 1（广州）</span>
+        <span class="ctxtag">版本 0.7.2</span><span class="ctxtag">在线</span><span class="ctxtag">当前账号可见 22 个</span>
+      </div>
+    </div>
+    <div class="dr-body" id="drBody"></div>
+    <div class="dr-foot">
+      <div class="composer">
+        <textarea id="drInput" placeholder="描述你的数据处理任务，例如：把访谈视频转成带时间戳的中文文本"></textarea>
+        <div class="row"><button class="send" id="drSend" aria-label="发送"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg></button></div>
+      </div>
+      <p class="dr-disclaim">回复内容由 AI 生成，仅供参考</p>
+    </div>
+  </aside>
+
+  <div class="mockflag"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-info"/></svg>方案示意数据 / 非现网统计</div>
+</div>
+
+<script src="scripts/operator-plaza.js"></script>
+</body>
+</html>

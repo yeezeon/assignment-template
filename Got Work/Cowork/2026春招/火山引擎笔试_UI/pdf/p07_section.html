@@ -1,0 +1,121 @@
+<style>
+/* P7 v3 专用版式：只新增布局类，token 与字体全部沿用 deck.html 的既有体系 */
+.p7lanes{display:grid;grid-template-columns:392px 300px 1fr;gap:23px;margin-top:14px;flex:1;min-height:0;}
+.p7lane{display:flex;flex-direction:column;min-width:0;}
+.p7lh{display:flex;align-items:baseline;gap:9px;border-top:2px solid var(--deep);padding-top:6px;margin-bottom:10px;}
+.p7lh .st{font-family:var(--mono);font-weight:600;font-size:10.5px;letter-spacing:.12em;color:#fff;
+  background:var(--deep);border-radius:3px;padding:2px 6px;flex:none;}
+.p7lh b{font-family:var(--serif);font-weight:600;font-size:15px;}
+.p7lh i{font-style:normal;font-family:var(--mono);font-weight:600;font-size:10px;letter-spacing:.1em;
+  color:var(--w800);margin-left:auto;}
+.p7item{margin-bottom:9px;}
+.p7item:last-child{margin-bottom:0;}
+.p7h{font-weight:600;font-size:12.4px;line-height:1.3;margin-bottom:5px;}
+.p7item.lead .p7h{font-size:13.6px;}
+.p7shot{border:1px solid var(--w300);border-radius:5px;overflow:hidden;background:#fff;line-height:0;
+  box-shadow:0 2px 8px rgba(41,37,30,.07);}
+.p7item.lead .p7shot{box-shadow:0 4px 14px rgba(41,37,30,.12);border-color:var(--w600);}
+.p7shot img{width:100%;display:block;}
+/* 裁切边界的渐隐：只作用于版面，不修改截图本身 */
+.p7shot.fade{position:relative;}
+.p7shot.fade::after{content:'';position:absolute;top:0;right:0;bottom:0;width:64px;
+  background:linear-gradient(90deg,rgba(255,255,255,0),#fff 82%);pointer-events:none;}
+.p7cap{font-size:10.8px;line-height:1.45;color:var(--ink2);margin-top:4px;}
+.p7cap b{color:var(--ink);font-weight:600;}
+.p7cap .src{font-family:var(--mono);font-weight:500;font-size:9.5px;letter-spacing:.03em;color:var(--w600);}
+.p7rule{margin-top:7px;border-left:2px solid var(--w600);padding:2px 0 2px 9px;
+  font-size:11px;line-height:1.5;color:var(--ink2);}
+.p7rule b{color:var(--ink);font-weight:600;}
+
+.p7mid{align-items:center;text-align:center;}
+.p7gate{margin:auto 0;width:100%;}
+.p7mid .arw{font-family:var(--mono);font-size:19px;line-height:1;color:var(--w600);margin:5px 0;}
+.p7act{width:100%;border:1px solid var(--w300);border-radius:5px;background:var(--surface);
+  padding:6px 5px;font-size:11.6px;line-height:1.3;color:var(--ink2);margin-bottom:6px;}
+.p7ctawrap{border:1px solid var(--deep);border-radius:6px;padding:9px;background:var(--lane);}
+.p7ctawrap .k{font-family:var(--mono);font-weight:600;font-size:9.5px;letter-spacing:.11em;
+  color:var(--deep);margin-bottom:7px;}
+.p7mid .ml{font-size:10.8px;line-height:1.55;color:var(--w800);margin-top:9px;text-align:left;}
+.p7mid .ml b{color:var(--ink);font-weight:600;}
+</style>
+
+<section class="page">
+  <div class="phead">
+    <div class="eyebrow">07 <em>／ 界面二 · S4 → 用户确认 → S5</em></div>
+    <div class="pnum">07 / 11</div>
+  </div>
+  <h2 class="ptitle sm">助手负责理解与解释，用户负责校正与确认，页面负责确定性执行</h2>
+
+  <div class="p7lanes">
+
+    <!-- ── 01 助手 ─────────────────────────── -->
+    <div class="p7lane">
+      <div class="p7lh"><span class="st">01</span><b>助手 · 理解与解释</b><i>S4 助手侧栏</i></div>
+
+      <div class="p7item lead">
+        <div class="p7h">任务拆解 → 可编辑条件</div>
+        <div class="p7shot" style="width:392px"><img src="assets/p07/c1_S4_任务拆解与可编辑条件.png" alt="任务拆解与可编辑条件"></div>
+        <div class="p7cap">一句自然语言被拆成 6 个条件，<b>每个都带删除按钮</b>；助手同时声明「其中 1 项条件在算子元数据中未声明」。</div>
+      </div>
+
+      <div class="p7item">
+        <div class="p7h">推荐依据逐条落到字段</div>
+        <div class="p7shot" style="width:372px"><img src="assets/p07/c2_S4_推荐依据_候选一.png" alt="候选一的逐条证据"></div>
+        <div class="p7cap">本方案不给评分，改为逐条证据——每一条都指向一个<b>可以回到详情页核对的字段</b>。
+          <span class="src">灰色虚线「已声明」是中性信息行：任务未提出格式要求，该字段只说明已声明，不计入四态。</span></div>
+      </div>
+
+      <div class="p7item">
+        <div class="p7h">「未声明」独立成一态</div>
+        <div class="p7shot" style="width:372px"><img src="assets/p07/c3u_S4_未声明行.png" alt="未声明证据行"></div>
+        <div class="p7rule">本方案将<b>「未声明」独立呈现</b>，以避免被误读为「不满足」。<br>
+          <span class="src">本次任务未触发「不满足」；该状态的原型规则触发检查记录见答辩备查材料。</span></div>
+      </div>
+    </div>
+
+    <!-- ── 02 用户 ─────────────────────────── -->
+    <div class="p7lane p7mid">
+      <div class="p7lh" style="justify-content:center"><span class="st">02</span><b>用户 · 校正与确认</b></div>
+
+      <div class="p7gate">
+        <div class="p7act">删掉不要的条件</div>
+        <div class="p7act">改掉解析错的条件</div>
+        <div class="arw">↓</div>
+        <div class="p7ctawrap">
+          <div class="k">真实操作节点</div>
+          <div class="p7shot"><img src="assets/p07/c4_S4_确认CTA.png" alt="在算子广场查看候选"></div>
+        </div>
+        <div class="arw">→</div>
+        <div class="ml">界面原文：<b>「助手不直接改动页面，这一步由你确认。」</b><br>本方案在 P1 保留这一次用户确认，再把条件作为查询参数回填为页面状态；P2 才讨论助手直接操作页面。</div>
+      </div>
+    </div>
+
+    <!-- ── 03 页面 ─────────────────────────── -->
+    <div class="p7lane">
+      <div class="p7lh"><span class="st">03</span><b>页面 · 确定性执行</b><i>S5 条件回填</i></div>
+
+      <div class="p7item">
+        <div class="p7h">条件成为页面上的确定性筛选，计数保留分母</div>
+        <div class="p7shot fade"><img src="assets/p07/c5_S5_计数与筛选与条件行.png" alt="计数、筛选条同步与条件 chips 行"></div>
+        <div class="p7cap">筛选条同步高亮，chips 行标注<b>来自 AI 帮我选算子</b>，来源可追；条件写进 URL，刷新可复现。
+          <span class="src">右缘渐隐 = 裁切边界，非界面末端。</span></div>
+      </div>
+
+      <div class="p7item">
+        <div class="p7h">实线 chip = 已确认；虚线 chip = 未声明。× 可逐项撤销，右侧一键清空</div>
+        <div class="p7shot"><img src="assets/p07/c6_S5_未声明chip与清空条件.png" alt="条件 chip 与清空条件"></div>
+      </div>
+
+      <div class="p7item">
+        <div class="p7h">筛出的就是助手推荐的那两个算子</div>
+        <div class="p7shot"><img src="assets/p07/c7_S5_确定性筛选结果.png" alt="确定性筛选结果卡片"></div>
+        <div class="p7cap">卡片继续只回答四件事 + 可得性状态：<b>助手解释推荐依据，卡片承载判断字段</b>，两层不重复。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>三栏取自原型的同一次运行 · 任务原句「把访谈视频转成带时间戳的中文文本，需要区分说话人」 · 只裁切未改 UI · 助手为确定性关键词解析</span>
+    <span>火山引擎笔试 · 题目二</span>
+  </div>
+</section>

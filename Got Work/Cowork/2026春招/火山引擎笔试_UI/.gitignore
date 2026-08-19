@@ -1,0 +1,8 @@
+# 系统与编辑器垃圾
+.DS_Store
+# 合并/试排前的临时备份（真值在 _baseline_v1/ 与 _content_structure_baseline_20260817/）
+*.bak
+# 部署打包产物（源在 deploy_static/）
+*.zip
+# 🔴 只差一个空格的旧版 PDF（cd4692fc… · 17:47），不是提交版；保留在磁盘上但不入库
+火山引擎笔试_任务驱动的算子发现与验证体验_李宜臻 .pdf

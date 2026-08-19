@@ -1,0 +1,66 @@
+<section class="page">
+  <div class="phead">
+    <div class="eyebrow">10 <em>／ 平台视角</em></div>
+    <div class="pnum">10 / 11</div>
+  </div>
+  <h2 class="ptitle">这套改动作用在漏斗的哪一段</h2>
+  <p class="plead">北极星不是「流程更完整」，而是<b>首次成功接入率更高、首次接入耗时更短</b>。以下全部为待验证假设，<b>不在没有数据时填入虚构数字</b>。</p>
+
+  <div class="funnel">
+    <div class="fn"><div class="fs">01</div><div class="ft">看到算子</div><div class="fx">分组与索引</div></div>
+    <div class="fn on"><div class="fs">02</div><div class="ft">找到候选</div><div class="fx">组合筛选 · AI 回填</div></div>
+    <div class="fn on"><div class="fs">03</div><div class="ft">进入详情</div><div class="fx">四件事前置后的点击更准</div></div>
+    <div class="fn on"><div class="fs">04</div><div class="ft">选择 API Key</div><div class="fx">预检拦截无效请求</div></div>
+    <div class="fn on"><div class="fs">05</div><div class="ft">首次成功调用</div><div class="fx">样例试跑降低不确定性</div></div>
+    <div class="fn"><div class="fs">06</div><div class="ft">重复调用</div><div class="fx">—</div></div>
+    <div class="fn"><div class="fs">07</div><div class="ft">实际消耗</div><div class="fx">—</div></div>
+  </div>
+
+  <div class="metrics">
+    <div>
+      <div class="klabel">主指标</div>
+      <div class="mrow">
+        <span class="chip">首次成功调用率</span><span class="chip">广场 → 首次成功调用耗时</span>
+        <span class="chip">详情 → API 接入转化率</span><span class="chip">API 接入 → 首次成功调用转化率</span>
+      </div>
+      <div class="klabel" style="margin-top:16px">过程指标</div>
+      <div class="mrow">
+        <span class="chip">零结果率</span><span class="chip">查询改写次数</span><span class="chip">筛选使用率</span>
+        <span class="chip">预检拦截的无效请求数</span><span class="chip">样例试跑完成率</span>
+      </div>
+    </div>
+    <div>
+      <div class="klabel" style="color:var(--danger)">护栏（需与主指标同时看）</div>
+      <div class="mrow">
+        <span class="chip">试跑资源成本与 P95 延迟</span><span class="chip">AI 条件修正率</span>
+        <span class="chip">验证后仍发生的 400 错误率</span><span class="chip">试跑对付费调用的蚕食</span>
+      </div>
+      <div class="ev" style="margin-top:12px">ROI 表达框架：增量成功接入收益 + 支持成本下降 + 算子上架效率提升 − 研发测试投入 − 推理 / 运行资源 − 元数据治理。</div>
+    </div>
+  </div>
+
+  <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--w300)">
+    <div class="klabel">样例试跑的成本谁承担 · 四道控制</div>
+    <div class="grade" style="margin-top:10px">
+      <div class="step lane"><div class="sn">控制 01</div><div class="st">试点范围</div><div class="sx">先选 <b>2–3 个元数据成熟、成本可控</b>的算子，不全量铺开。</div></div>
+      <div class="step lane"><div class="sn">控制 02</div><div class="st">输入与配额</div><div class="sx">默认只跑<b>平台内置小样例</b>；用户输入试跑设账号级配额。</div></div>
+      <div class="step lane"><div class="sn">控制 03</div><div class="st">成本可见</div><div class="sx">运行前显示<b>预计成本</b>；高成本算子只做契约预检。</div></div>
+      <div class="step lane"><div class="sn">控制 04</div><div class="st">计费口径</div><div class="sx">明确试跑<b>是否计费</b>，避免免费试跑替代正常付费调用。</div></div>
+    </div>
+  </div>
+
+  <div style="margin-top:auto;padding-top:18px">
+    <div class="klabel">分期与上线门槛</div>
+    <table class="phase">
+      <thead><tr><th style="width:150px">阶段</th><th style="width:400px">范围</th><th style="width:150px">开发 / 测试</th><th>什么时候才值得做</th></tr></thead>
+      <tbody>
+        <tr><td class="p">P0 数据底座</td><td class="k">处理目标、输入输出标准化、字段完整度与行为埋点</td><td>中 / 中</td><td>前置条件：没有它，后面三期都建在沙上</td></tr>
+        <tr><td class="p">P1 发现与判断</td><td class="k">结构化卡片、组合筛选、任务能力索引、样例前置、助手深链接</td><td>中 / 中</td><td>算子规模增长、查询改写或多维查找明显时</td></tr>
+        <tr><td class="p">P2 契约预检</td><td class="k">Schema 驱动表单、必填 / 格式 / 长度 / 错误反馈</td><td>中高 / 高</td><td>参数、格式、权限类失败占比高时；从成熟算子试点</td></tr>
+        <tr><td class="p">P3 运行与 AI 闭环</td><td class="k">真实试跑、助手操作页面、解释与追问</td><td>高 / 高</td><td>详情 → 首次成功调用流失明显、深链接点击率高时</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="foot"><span>PDF 完整呈现目标体验，落地建议优先 P0 / P1；P3 是否继续投入，应结合使用率、任务完成情况与成本数据判断</span><span>火山引擎笔试 · 题目二</span></div>
+</section>

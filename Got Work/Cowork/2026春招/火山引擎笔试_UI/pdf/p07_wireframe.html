@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>P7 内容线框</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ddd;font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;padding:24px 0}
+.page{width:1600px;height:900px;margin:0 auto;background:#fff;position:relative;
+  padding:56px 72px 52px;display:flex;flex-direction:column;overflow:hidden}
+.hd{display:flex;justify-content:space-between;align-items:baseline;
+  border-bottom:2px solid #111;padding-bottom:10px}
+.hd .l{font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em}
+.hd .r{font:500 11px/1 ui-monospace,Menlo,monospace;color:#888}
+h2{font-size:26px;margin-top:16px;letter-spacing:-.01em}
+.lead{font-size:13px;color:#666;margin-top:8px}
+.lanes{display:grid;grid-template-columns:430px 150px 1fr;gap:23px;margin-top:18px;flex:1}
+.lane{display:flex;flex-direction:column;gap:10px;min-width:0}
+.lh{border-top:2px solid #111;padding-top:7px;display:flex;align-items:baseline;gap:8px}
+.lh b{font-size:14px}
+.lh span{font:500 10px/1 ui-monospace,Menlo,monospace;color:#888;letter-spacing:.1em;margin-left:auto}
+.slot{border:1.5px dashed #999;background:repeating-linear-gradient(135deg,#f7f7f7 0 8px,#fff 8px 16px);
+  display:flex;flex-direction:column;justify-content:center;gap:6px;padding:12px 14px;position:relative}
+.slot .id{position:absolute;top:6px;left:8px;font:600 9.5px/1 ui-monospace,Menlo,monospace;color:#111;
+  background:#ffe86b;padding:2px 4px}
+.slot .w{font-size:13px;font-weight:600;color:#222}
+.slot .p{font-size:11.5px;color:#666;line-height:1.55}
+.slot .sz{position:absolute;right:8px;bottom:6px;font:500 9.5px/1 ui-monospace,Menlo,monospace;color:#999}
+.cap{font-size:11px;color:#444;line-height:1.5;border-left:2px solid #111;padding-left:8px}
+.mid{align-items:center;text-align:center;justify-content:flex-start;gap:14px}
+.mid .arrow{font-size:26px;color:#111;line-height:1}
+.mid .act{border:1.5px solid #111;padding:8px 6px;font-size:12px;font-weight:600;width:100%}
+.mid .ml{font-size:11px;color:#555;line-height:1.6}
+.mid .rule{flex:1;width:2px;background:repeating-linear-gradient(#111 0 6px,transparent 6px 12px)}
+.ft{position:absolute;left:72px;right:72px;bottom:20px;display:flex;justify-content:space-between;
+  font:500 10px/1.4 ui-monospace,Menlo,monospace;color:#888}
+</style></head><body>
+
+<section class="page">
+  <div class="hd">
+    <div class="l">P7 · 内容线框（低保真） ／ 界面二 · S4 → 用户确认 → S5</div>
+    <div class="r">1600 × 900 ／ 07 / 11</div>
+  </div>
+  <h2>助手负责理解与解释，用户负责校正与确认，页面负责确定性执行</h2>
+  <p class="lead">同一条任务贯穿三栏：<b>把访谈视频转成带时间戳的中文文本，需要区分说话人</b>。左栏与右栏的截图必须来自同一次运行，否则证据链断裂。</p>
+
+  <div class="lanes">
+    <!-- 左：S4 -->
+    <div class="lane">
+      <div class="lh"><b>助手 · 理解与解释</b><span>S4</span></div>
+
+      <div class="slot" style="height:194px">
+        <div class="id">L1</div>
+        <div class="w">① 任务拆解句 + ② 可编辑条件（6 个 chip，含虚线「未声明」）</div>
+        <div class="p">证明：助手把自然语言拆成了<b>可读、可改</b>的检索条件，而不是给一个黑盒答案。<br>「其中 1 项条件…未声明，需要进入验证确认」= 助手自己声明了不确定。</div>
+        <div class="sz">裁切 846×468 → 344 宽</div>
+      </div>
+      <div class="cap">caption：条件是可编辑标签，不是神秘答案</div>
+
+      <div class="slot" style="height:163px">
+        <div class="id">L2</div>
+        <div class="w">③ 推荐依据（候选一的逐条证据）</div>
+        <div class="p">证明：推荐<b>逐条可追问</b>——每条证据指向一个具体字段，末行即「未声明 · 说话人区分效果未在文档中声明」。</div>
+        <div class="sz">裁切 846×362 → 344 宽</div>
+      </div>
+      <div class="cap">caption：不给分数，给可以逐条反驳的证据</div>
+
+      <div class="slot" style="height:82px">
+        <div class="id">L3</div>
+        <div class="w">④ 「未声明」vs「不满足」两行并置</div>
+        <div class="p">证明：两者是<b>不同状态</b>——信息缺失 ≠ 能力不支持。<br>下行取自另一条任务，必须标注来源。</div>
+        <div class="sz">2 × 780×68 → 344 宽</div>
+      </div>
+      <div class="cap">caption：把未声明显示成不满足，是伪造信息</div>
+
+      <div class="slot" style="height:88px">
+        <div class="id">L4</div>
+        <div class="w">⑤ CTA「在算子广场查看候选」+ 确认说明</div>
+        <div class="p">证明：<b>助手不直接改动页面</b>，这一步由用户点。</div>
+        <div class="sz">裁切 846×196 → 344 宽</div>
+      </div>
+    </div>
+
+    <!-- 中：用户确认 -->
+    <div class="lane mid">
+      <div class="lh" style="width:100%"><b>用户 · 校正与确认</b></div>
+      <div class="arrow">↓</div>
+      <div class="act">删掉不要的条件</div>
+      <div class="act">改掉解析错的条件</div>
+      <div class="act" style="background:#ffe86b">点「查看候选」</div>
+      <div class="arrow">→</div>
+      <div class="ml">这一步不可省略：<br>助手的输出必须<br>经过人确认<br>才变成页面状态</div>
+      <div class="rule"></div>
+    </div>
+
+    <!-- 右：S5 -->
+    <div class="lane">
+      <div class="lh"><b>页面 · 确定性执行</b><span>S5</span></div>
+
+      <div class="slot" style="height:234px">
+        <div class="id">R1</div>
+        <div class="w">⑥ 计数（2 / 共 22 可见）+ 筛选条同步高亮 + 条件 chips 行</div>
+        <div class="p">证明：条件<b>真的变成了页面上的确定性筛选</b>——不是助手在旁边给了个清单。<br>chips 行标「来自 AI 帮我选算子」，来源可追。</div>
+        <div class="sz">裁切 1780×550 → 770 宽 · 右缘渐隐</div>
+      </div>
+      <div class="cap">caption：状态只有一处真值，并同步进 URL，刷新可复现</div>
+
+      <div class="slot" style="height:66px">
+        <div class="id">R2</div>
+        <div class="w">⑦ 放大：普通 chip × ｜ 虚线「未声明」chip × ｜ 清空条件</div>
+        <div class="p">证明：<b>逐项可撤销、可一键清空</b>；「未声明」在页面上仍是独立状态。</div>
+        <div class="sz">裁切 1164×92 → 770 宽</div>
+      </div>
+      <div class="cap">caption：可撤销，才叫「用户负责校正」</div>
+
+      <div class="slot" style="height:261px">
+        <div class="id">R3</div>
+        <div class="w">⑧ 确定性筛选结果：分组标题 + 两张候选卡片</div>
+        <div class="p">证明：筛出的<b>就是助手推荐的那两个算子</b>，且卡片仍回答四件事 + 可得性状态。</div>
+        <div class="sz">裁切 1630×510 → 770 宽</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ft">
+    <span>页脚保留：原型助手为确定性关键词解析，非模型调用</span>
+    <span>线框 · 不代表最终版式</span>
+  </div>
+</section>
+</body></html>

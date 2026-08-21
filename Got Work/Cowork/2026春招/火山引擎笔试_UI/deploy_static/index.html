@@ -205,7 +205,7 @@
     <div class="compare-body" id="compareBody"></div>
   </aside>
 
-  <!-- 详情验证态：快速验证是可选路径，API 接入始终可直达 -->
+  <!-- 详情验证态：快速验证是可选路径，API 接入不因验证增加前置门槛 -->
   <section class="detail-view" id="detailView" aria-hidden="true" aria-label="算子详情验证态">
     <div class="detail-top">
       <button class="back-btn" id="detailBack"><svg class="icon"><use href="#i-arrow-l"/></svg>返回算子广场</button>
@@ -247,7 +247,7 @@
             <div class="run-result" id="runResult" hidden></div>
           </section>
           <section class="detail-card detail-card--wide access-card" id="detailAccess">
-            <div><span class="step">始终可直达</span><h2>API 接入</h2><p>已明确适配时，无需经过验证即可继续现有 API Key 与代码接入路径。</p></div>
+            <div><span class="step">不因验证增加前置门槛</span><h2>API 接入</h2><p>已明确适配时，无需经过验证即可继续现有 API Key 与代码接入路径。</p></div>
             <ol class="access-steps"><li><b>1</b><span>选择 API Key</span></li><li><b>2</b><span>复制请求代码</span></li><li><b>3</b><span>发起首次调用</span></li></ol>
             <button class="btn-primary" id="accessCTA">开始 API 接入<svg class="icon icon-sm"><use href="#i-arrow-r"/></svg></button>
           </section>
